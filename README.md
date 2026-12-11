@@ -9,21 +9,33 @@ WeatherWise is a web weather application with a live product overview and a deta
 
 Captured from the running production preview with live weather data. Desktop images are 1440 × 900; the mobile image is 390 × 844.
 
-| Landing Page | Landing Page Features |
-| --- | --- |
-| ![WeatherWise landing page with live Bengaluru weather](docs/screenshots/landing-page.png) | ![WeatherWise landing page features](docs/screenshots/landing-features.png) |
+### Landing Page
 
-| Weather Dashboard | Hourly Forecast and Charts |
-| --- | --- |
-| ![WeatherWise current weather dashboard](docs/screenshots/weather-dashboard.png) | ![WeatherWise hourly forecast and charts](docs/screenshots/hourly-forecast.png) |
+![WeatherWise landing page with live Bengaluru weather](docs/screenshots/landing-page.png)
 
-| Five-Day Forecast | Interactive Weather Map |
-| --- | --- |
-| ![WeatherWise five-day forecast](docs/screenshots/five-day-forecast.png) | ![WeatherWise map with location marker and popup](docs/screenshots/interactive-map.png) |
+### Landing Page Features
 
-| Mobile Experience |
-| --- |
-| ![WeatherWise dashboard at a mobile viewport](docs/screenshots/mobile-view.png) |
+![WeatherWise landing page features](docs/screenshots/landing-features.png)
+
+### Weather Dashboard
+
+![WeatherWise current weather dashboard](docs/screenshots/weather-dashboard.png)
+
+### Hourly Forecast and Charts
+
+![WeatherWise hourly forecast and charts](docs/screenshots/hourly-forecast.png)
+
+### Five-Day Forecast
+
+![WeatherWise five-day forecast](docs/screenshots/five-day-forecast.png)
+
+### Interactive Weather Map
+
+![WeatherWise map with location marker and popup](docs/screenshots/interactive-map.png)
+
+### Mobile Experience
+
+![WeatherWise dashboard at a mobile viewport](docs/screenshots/mobile-view.png)
 
 ## Features
 
