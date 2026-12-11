@@ -2,7 +2,7 @@
 
 WeatherWise is a web weather application with a live product overview and a detailed forecast dashboard. It uses Open-Meteo for location search and forecast data, and OpenStreetMap tiles for its interactive map.
 
-**Deployment URL:** _Not deployed yet._
+**Deployment URL:** https://weather-wise-lilac.vercel.app/
 **Candidate:** Adithya S Nayak
 
 ## Screenshots
