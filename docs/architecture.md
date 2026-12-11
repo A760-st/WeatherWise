@@ -157,3 +157,18 @@ Navigation is hash-based and stays on the root document. The application respond
 ## Attribution
 
 Weather and geocoding data are provided by [Open-Meteo](https://open-meteo.com/). The interactive map uses [OpenStreetMap data](https://www.openstreetmap.org/copyright) and displays its required attribution. The application identifies its candidate as **Adithya S Nayak** and links to [Product Manager Accelerator](https://www.linkedin.com/school/pmaccelerator/).
+
+
+## Recent Architecture Updates
+
+```
+User Query ─▶ useLocationSearch (debounce + pending Enter + AbortController)
+                  ├─▶ parseCoordinates() (lat, lon)
+                  └─▶ searchPlaces()
+                        ├─▶ Open-Meteo Geocoding (primary)
+                        └─▶ Nominatim (fallback, ≥1.1s spacing, parseNominatimResults)
+```
+
+- **Shared Constants**: `DEFAULT_PLACE` in `src/utils/locations.ts` is shared across `ProductLanding.tsx` and `WeatherDashboard.tsx`.
+- **Current-Hour Alignment**: `currentHourIndex()` in `src/utils/weather.ts` is used across visibility, hourly forecast, charts, and landing-page preview.
+- **Unit Tests**: Mocked unit tests cover `weather.ts`, `locations.ts`, and `services/weather.ts` without live network calls.

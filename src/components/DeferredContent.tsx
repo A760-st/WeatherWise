@@ -1,6 +1,14 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 
-export function DeferredContent({ children, fallback, className }: { children: ReactNode; fallback: ReactNode; className?: string }) {
+export function DeferredContent({
+  children,
+  fallback,
+  className,
+}: {
+  children: ReactNode
+  fallback: ReactNode
+  className?: string
+}) {
   const containerRef = useRef<HTMLDivElement>(null)
   const [nearViewport, setNearViewport] = useState(false)
 
@@ -20,12 +28,15 @@ export function DeferredContent({ children, fallback, className }: { children: R
     window.addEventListener('scroll', loadIfReached, { passive: true })
     window.addEventListener('resize', loadIfReached)
 
-    const observer = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) {
-        setNearViewport(true)
-        observer.disconnect()
-      }
-    }, { rootMargin: '240px' })
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setNearViewport(true)
+          observer.disconnect()
+        }
+      },
+      { rootMargin: '240px' },
+    )
     observer.observe(element)
     return () => {
       observer.disconnect()
@@ -34,7 +45,9 @@ export function DeferredContent({ children, fallback, className }: { children: R
     }
   }, [nearViewport])
 
-  return <div ref={containerRef} className={className} aria-busy={!nearViewport}>
-    {nearViewport ? children : fallback}
-  </div>
+  return (
+    <div ref={containerRef} className={className} aria-busy={!nearViewport}>
+      {nearViewport ? children : fallback}
+    </div>
+  )
 }

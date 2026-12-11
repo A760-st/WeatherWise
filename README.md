@@ -126,18 +126,18 @@ flowchart TD
 
 ## Technology Stack
 
-| Technology | Use |
-| --- | --- |
-| React | Component-based client UI and shared application state |
-| TypeScript | Application and API data contracts |
-| Vite | Development server and production bundler |
-| CSS | Responsive layouts and visual styling in `src/styles.css` |
-| Lucide React | Consistent interface icons |
-| Recharts | Hourly temperature and precipitation charts |
-| Leaflet | Interactive map rendering |
-| React Leaflet | React components for Leaflet maps |
-| Open-Meteo | Geocoding and weather forecast APIs |
-| OpenStreetMap | Map tile data and attribution |
+| Technology    | Use                                                       |
+| ------------- | --------------------------------------------------------- |
+| React         | Component-based client UI and shared application state    |
+| TypeScript    | Application and API data contracts                        |
+| Vite          | Development server and production bundler                 |
+| CSS           | Responsive layouts and visual styling in `src/styles.css` |
+| Lucide React  | Consistent interface icons                                |
+| Recharts      | Hourly temperature and precipitation charts               |
+| Leaflet       | Interactive map rendering                                 |
+| React Leaflet | React components for Leaflet maps                         |
+| Open-Meteo    | Geocoding and weather forecast APIs                       |
+| OpenStreetMap | Map tile data and attribution                             |
 
 ## Project Structure
 
@@ -191,3 +191,16 @@ The app uses hash routes (`/#/overview` and `/#/weather`), so both views are ser
 - Weather and geocoding: [Open-Meteo](https://open-meteo.com/)
 - Map tiles and map data: [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright)
 - Candidate identification: **Adithya S Nayak** · [Product Manager Accelerator](https://www.linkedin.com/school/pmaccelerator/)
+
+## Technical Updates & Architecture
+
+- **Geocoding & Nominatim Fallback**: Primary location search uses Open-Meteo Geocoding (`src/services/weather.ts`). When Open-Meteo returns no results (such as landmarks like _Taj Mahal_, _Eiffel Tower_, or Indian PIN codes like _560001_), WeatherWise falls back to OpenStreetMap Nominatim (`parseNominatimResults`) with a strict 1.1s minimum interval between Nominatim requests and `AbortSignal` cancellation for stale queries.
+- **Shared Search Hook**: `src/hooks/useLocationSearch.ts` centralizes debounced, cancellable location search and remembers pending `Enter` key submissions so the first valid result is selected automatically once results arrive.
+- **PM Accelerator Info Dialog**: `src/components/PmaInfo.tsx` provides an accessible `(i)` button in both the landing page and dashboard headers, opening a native `<dialog>` modal with PM Accelerator details, candidate name (Adithya S Nayak), and LinkedIn link.
+- **Current-Hour & Wind Units**: `currentHourIndex()` in `src/utils/weather.ts` aligns visibility, hourly forecast strips, charts, and current-hour rain probability ("This hour") with the location's current local hour. `formatWind` and `windUnit` display `km/h` in Celsius mode and `mph` in Fahrenheit mode.
+- **GPS Privacy**: Device geolocation is requested only when the user explicitly clicks the location button—never on page load, refresh, or ordinary weather updates—and GPS coordinates are not persisted in recent searches.
+- **Testing & Formatting**:
+  - `npm test` — runs Vitest unit tests (`src/utils/weather.test.ts`, `src/utils/locations.test.ts`, `src/services/weather.test.ts`)
+  - `npm run format` / `npm run format:check` — formats and checks code with Prettier
+  - `npx tsc --noEmit` — runs TypeScript type checking
+  - `npm run build` — builds the production bundle
